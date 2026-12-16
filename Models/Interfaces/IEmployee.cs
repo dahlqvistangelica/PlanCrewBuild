@@ -14,6 +14,8 @@ namespace Models.Interfaces
         public decimal HourlyCost { get; set; }
         public string Role { get; set; }
         public bool IsActive { get; set; }
-        public User UserId { get; set; }
+        public User? User { get; set; }
+        public List<IEmployeeAssignment> EmployeeAssignments { get; set; }
+        public List<ITimeReport> TimeReports { get; set; }
     }
 }

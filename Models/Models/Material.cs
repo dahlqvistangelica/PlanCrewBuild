@@ -5,13 +5,14 @@ using System.Text;
 
 namespace Models.Models
 {
-    internal class Material : IMaterial
+    public class Material : IMaterial
     {
-        public Guid MaterialId { get; set; }
+        public virtual Guid MaterialId { get; set; }
         public string Name { get; set; }
         public string Unit { get; set; }
         public decimal UnitCost { get; set; }
         public decimal StockQuantity { get; set; }
         public string PurchaseLocation { get; set; }
+        public virtual List<IMaterialUsage> MaterialUsages { get; set; }
     }
 }

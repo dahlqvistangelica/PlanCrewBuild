@@ -12,6 +12,7 @@ namespace Models.Interfaces
         public decimal UnitCost { get; set; }
         public decimal StockQuantity { get; set; }
         public string PurchaseLocation { get; set; }
+        public List<IMaterialUsage> MaterialUsages { get; set; }
 
     }
 

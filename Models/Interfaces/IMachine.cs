@@ -11,5 +11,6 @@ namespace Models.Interfaces
         public string Model { get; set; }
         public decimal HourlyCost { get; set; }
         public string Status { get; set; }
+        public List<IMachineAssignment> MachineAssignments { get; set; }
     }
 }

@@ -7,9 +7,9 @@ namespace Models.Models;
 
 public class MachineAssignment : IMachineAssignment
 {
-    public Guid AssignmentId { get; set; }
-    public IWorkTask WorkTask { get; set; }
-    public IMachine Machine { get; set; }
+    public virtual Guid MachineAssignmentId { get; set; }
+    public virtual IWorkTask WorkTask { get; set; }
+    public virtual IMachine Machine { get; set; }
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
     public decimal HourlyCostAtQuote { get; set; }

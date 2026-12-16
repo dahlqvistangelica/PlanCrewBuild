@@ -16,7 +16,7 @@ namespace Models.Interfaces
     }
     public interface IMachineAssignment
     {
-        public Guid AssignmentId { get; set; }
+        public Guid MachineAssignmentId { get; set; }
         public IWorkTask WorkTask { get; set; }
         public IMachine Machine { get; set; }
         public DateTime StartDate { get; set; }

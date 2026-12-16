@@ -7,9 +7,9 @@ namespace Models.Models
 {
     public class MaterialUsage : IMaterialUsage
     {
-        public Guid MaterialUsageId { get; set; }
-        public IWorkTask WorkTask { get; set; }
-        public IMaterial Material { get; set; }
+        public virtual Guid MaterialUsageId { get; set; }
+        public virtual IWorkTask WorkTask { get; set; }
+        public virtual IMaterial Material { get; set; }
         public decimal QuantityPlanned { get; set; }
         public decimal QuantityUsed { get; set; }
         public decimal UnitPriceAtQuote { get; set; }

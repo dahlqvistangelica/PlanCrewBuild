@@ -5,11 +5,11 @@ using System.Text;
 
 namespace Models.Models
 {
-    internal class TimeReport : ITimeReport
+    public class TimeReport : ITimeReport
     {
-        public Guid TimeReportId { get; set; }
-        public IWorkTask WorkTask { get; set; }
-        public IEmployee Employee { get; set; }
+        public virtual Guid TimeReportId { get; set; }
+        public virtual IWorkTask WorkTask { get; set; }
+        public virtual IEmployee Employee { get; set; }
         public DateTime Date { get; set; }
         public decimal HoursWorked { get; set; }
         public string Description { get; set; }

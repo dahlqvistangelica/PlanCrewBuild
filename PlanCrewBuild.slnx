@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="C:/Users/Angel/OneDrive/Dokument/Teknikhögskolan/Examensarbete/erd.jpeg" />
+    <File Path="plan.md" />
+    <File Path="vecka1.md" />
+    <File Path="vecka2.md" />
+    <File Path="vecka3.md" />
+    <File Path="vecka4.md" />
+  </Folder>
+  <Project Path="Api/Api.csproj" />
+  <Project Path="Configuration/Configuration.csproj" Id="6920f33d-5d92-4305-9f4a-0eb3d9b35f3a" />
+  <Project Path="DbContext/DbContext.csproj" Id="ed79d4db-5b94-4665-a0de-4a0b3cd5d0f8" />
+  <Project Path="DbModels/DbModels.csproj" Id="5814cd99-6809-4fb2-8f7f-7adabe6f92cb" />
+  <Project Path="DbRepos/DbRepos.csproj" Id="a334d254-2afd-4b0f-b09e-121921b06123" />
+  <Project Path="Models/Models.csproj" />
+  <Project Path="Services/Services.csproj" />
+</Solution>

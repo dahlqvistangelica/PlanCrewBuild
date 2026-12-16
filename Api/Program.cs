@@ -1,3 +1,6 @@
+using DbContext;
+using Microsoft.EntityFrameworkCore;
+
 namespace Api
 {
     public class Program
@@ -11,6 +14,8 @@ namespace Api
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+            builder.Services.AddDbContext<MainDbContext.SqlServerDbContext>(options =>
+            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var app = builder.Build();
 

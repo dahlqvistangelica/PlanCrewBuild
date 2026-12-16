@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNet.Identity;
-using Models.Interfaces;
+﻿using Models.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;

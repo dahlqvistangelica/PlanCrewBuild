@@ -18,10 +18,12 @@ namespace DbModels
         public override IWorkTask WorkTask { get => WorkTaskDbM; set => new NotImplementedException(); }
         [JsonIgnore]
         public virtual WorkTaskDbM WorkTaskDbM { get; set; }
+        public Guid WorkTaskId { get; set; }
         [NotMapped]
         public override IMaterial Material { get => MaterialDbM; set => new NotImplementedException(); }
         [JsonIgnore]
         public virtual MaterialDbM MaterialDbM { get; set; }
+        public Guid MaterialId { get; set; }
         public decimal QuantityPlanned { get; set; }
         public decimal QuantityUsed { get; set; }
         public decimal UnitPriceAtQuote { get; set; }
@@ -36,8 +38,8 @@ namespace DbModels
         }
         public MaterialUsage UpdateFromDto(MaterialUsageCuDto dto)
         {
-            WorkTaskDbM.WorkTaskId = dto.WorkTaskId;
-            MaterialDbM.MaterialId = dto.MaterialId;
+            WorkTaskId = dto.WorkTaskId;
+            MaterialId = dto.MaterialId;
             QuantityPlanned = dto.QuantityPlanned;
             QuantityUsed = dto.QuantityUsed;
             UnitPriceAtQuote = dto.UnitPriceAtQuote;

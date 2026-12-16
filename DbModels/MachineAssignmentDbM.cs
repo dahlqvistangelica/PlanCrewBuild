@@ -18,10 +18,12 @@ namespace DbModels
         public override IWorkTask WorkTask { get => WorkTaskDbM; set => new NotImplementedException(); }
         [JsonIgnore]
         public virtual WorkTaskDbM WorkTaskDbM { get; set; }
+        public Guid WorkTaskId { get; set; }
         [NotMapped]
         public override IMachine Machine { get => MachineDbM; set => new NotImplementedException(); }
         [JsonIgnore]
         public virtual MachineDbM MachineDbM { get; set; }
+        public Guid MachineId { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
         public decimal HourlyCostAtQuote { get; set; }
@@ -37,8 +39,8 @@ namespace DbModels
             StartDate = dto.StartDate;
             EndDate = dto.EndDate;
             HourlyCostAtQuote = dto.HourlyCostAtQuote;
-            WorkTask.WorkTaskId = dto.WorkTaskId;
-            MachineDbM.MachineId = dto.MachineId;
+            WorkTaskId = dto.WorkTaskId;
+            MachineId = dto.MachineId;
 
             return this;
         

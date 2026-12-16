@@ -30,6 +30,7 @@ public class EmployeeDbM : Employee
     public override User? User { get => UserDbM; set => new NotImplementedException(); }
     [JsonIgnore]
     public virtual UserDbM? UserDbM { get; set; }
+    public Guid? UserId { get; set; }
     [NotMapped]
     public override List<IEmployeeAssignment> EmployeeAssignments { get => EmployeeAssignmentsDbM.ToList<IEmployeeAssignment>(); set => new NotImplementedException(); }
     [JsonIgnore]
@@ -58,8 +59,8 @@ public class EmployeeDbM : Employee
         HourlyCost = dto.HourlyCost;
         Role = dto.Role;
         IsActive = dto.IsActive;
-        UserDbM.UserId = dto.UserId.Value;
-        
+        UserId = dto.UserId;
+
         return this;
     }
     #endregion

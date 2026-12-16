@@ -18,10 +18,12 @@ namespace DbModels
         public override IWorkTask WorkTask { get => WorkTaskDbM; set => new NotImplementedException(); }
         [JsonIgnore]
         public virtual WorkTaskDbM WorkTaskDbM { get; set; }
+        public Guid WorkTaskId { get; set; }
         [NotMapped]
         public override IEmployee Employee { get => EmployeeDbM; set => new NotImplementedException(); }
         [JsonIgnore]
         public virtual EmployeeDbM EmployeeDbM { get; set; }
+        public Guid EmployeeId { get; set; }
         public DateTime Date { get; set; }
         public decimal HoursWorked { get; set; }
         public string Description { get; set; }
@@ -36,8 +38,8 @@ namespace DbModels
         }
         public TimeReportDbM UpdateFromDto(TimeReportCuDto dto)
         {
-            WorkTaskDbM.WorkTaskId = dto.WorkTaskId;
-            EmployeeDbM.EmployeeId = dto.EmployeeId;
+            WorkTaskId = dto.WorkTaskId;
+            EmployeeId = dto.EmployeeId;
             Date = dto.Date;
             HoursWorked = dto.HoursWorked;
             Description = dto.Description;

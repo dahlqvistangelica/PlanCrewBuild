@@ -16,6 +16,7 @@ namespace DbModels
         public override IProject Project { get => ProjectDbM; set => new NotImplementedException(); }
         [JsonIgnore]
         public virtual ProjectDbM ProjectDbM { get; set; }
+        public Guid ProjectId { get; set; }
         [Required]
         public string Name { get; set; }
         public string? Description { get; set; }
@@ -52,7 +53,7 @@ namespace DbModels
         }
         public WorkTaskDbM UpdateFromDto(WorkTaskCuDto dto)
         {
-            ProjectDbM.ProjectId = dto.ProjectId;
+            ProjectId = dto.ProjectId;
             Name = dto.Name;
             Description = dto.Description;
             StartDate = dto.StartDate;

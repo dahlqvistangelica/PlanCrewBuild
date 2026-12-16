@@ -18,10 +18,12 @@ public class EmployeeAssignmentDbM : EmployeeAssignment
     public override IWorkTask WorkTask { get => WorkTaskDbM; set => new NotImplementedException(); }
     [JsonIgnore]
     public virtual WorkTaskDbM WorkTaskDbM { get; set; }
+    public Guid WorkTaskId { get; set; }
     [NotMapped]
     public override IEmployee Employee { get => EmployeeDbM; set => new NotImplementedException(); }
     [JsonIgnore]
     public virtual EmployeeDbM EmployeeDbM { get; set; }
+    public Guid EmployeeId { get; set; }
     [Required]
     public DateTime StartDate { get; set; }
     [Required]
@@ -36,8 +38,8 @@ public class EmployeeAssignmentDbM : EmployeeAssignment
     }
     public EmployeeAssignmentDbM UpdateFromDto(EmployeeAssignmentCuDto dto)
     {
-        WorkTaskDbM.WorkTaskId = dto.WorkTaskId;
-        EmployeeDbM.EmployeeId = dto.EmployeeId;
+        WorkTaskId = dto.WorkTaskId;
+        EmployeeId = dto.EmployeeId;
         StartDate = dto.StartDate;
         EndDate = dto.EndDate;
         HourlyCostAtQuote = dto.HourlyCostAtQuote;

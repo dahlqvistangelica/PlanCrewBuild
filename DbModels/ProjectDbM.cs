@@ -18,6 +18,7 @@ public class ProjectDbM : Project
     public override User ProjectManager { get => ProjectManagerIdDbM; set => new NotImplementedException(); }
     [JsonIgnore]
     public virtual UserDbM ProjectManagerIdDbM { get; set; }
+    public Guid ProjectManagerId { get; set; }
     public string Name { get; set; }
     public string Description { get; set; }
     public DateTime StartDate { get; set; }
@@ -43,7 +44,7 @@ public class ProjectDbM : Project
     {
         Name = dto.Name;
         Description = dto.Description;
-        ProjectManagerIdDbM.Id = dto.ProjectManagerId;
+        ProjectManagerId = dto.ProjectManagerId;
         StartDate = dto.StartDate;
         EndDate = dto.EndDate;
         Status = dto.Status;

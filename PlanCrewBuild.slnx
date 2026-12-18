@@ -13,5 +13,6 @@
   <Project Path="DbModels/DbModels.csproj" Id="5814cd99-6809-4fb2-8f7f-7adabe6f92cb" />
   <Project Path="DbRepos/DbRepos.csproj" Id="a334d254-2afd-4b0f-b09e-121921b06123" />
   <Project Path="Models/Models.csproj" />
+  <Project Path="PCBRazor/PCBRazor.csproj" />
   <Project Path="Services/Services.csproj" />
 </Solution>

@@ -1,13 +1,16 @@
 ﻿using DbModels;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Models.DTO;
 using Models.Models;
+using Models.Authorization;
 using System.Reflection.Emit;
 
 namespace DbContext;
 
-public class MainDbContext : Microsoft.EntityFrameworkCore.DbContext
+public class MainDbContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
 {
 #if DEBUG
     // remove password from connection string in debug mode
@@ -18,7 +21,6 @@ public class MainDbContext : Microsoft.EntityFrameworkCore.DbContext
 #endif
 
     #region C# model of database tables
-    public DbSet<UserDbM> Users { get; set; }
     public DbSet<EmployeeDbM> Employees { get; set; }
     public DbSet<ProjectDbM> Projects { get; set; }
     public DbSet<WorkTaskDbM> WorkTasks { get; set; }
@@ -40,12 +42,12 @@ public class MainDbContext : Microsoft.EntityFrameworkCore.DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<EmployeeDbM>()
-            .HasOne(employee => employee.UserDbM)
+            .HasOne(employee => employee.User)
             .WithOne(user => user.EmployeeDbM)
             .HasForeignKey<EmployeeDbM>(employee => employee.UserId);
 
         modelBuilder.Entity<ProjectDbM>()
-            .HasOne(project => project.ProjectManagerIdDbM)
+            .HasOne(project => project.User)
             .WithMany()
             .HasForeignKey(project => project.ProjectManagerId);
 

@@ -18,6 +18,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DbContext\DbContext.csproj" />
+    <ProjectReference Include="..\Services\Services.csproj" />
+    <ProjectReference Include="..\Models\Models.csproj" />
+    <ProjectReference Include="..\Configuration\Configuration.csproj" />
+    <ProjectReference Include="..\DbRepos\DbRepos.csproj" />
   </ItemGroup>
 
 </Project>

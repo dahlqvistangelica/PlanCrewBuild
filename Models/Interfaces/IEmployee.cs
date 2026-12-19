@@ -1,4 +1,5 @@
 ﻿using Models.Models;
+using Models.Authorization;
 using System;
 using System.Collections.Generic;
 using System.Text;

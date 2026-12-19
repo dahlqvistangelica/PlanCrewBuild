@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using Newtonsoft.Json;
 
 using Models.Models;
+using Models.Authorization;
 using Models.DTO;
 using System.ComponentModel.DataAnnotations.Schema;
 using Models.Interfaces;
@@ -27,9 +28,7 @@ public class EmployeeDbM : Employee
     public bool IsActive { get; set; }
 
     [NotMapped]
-    public override User? User { get => UserDbM; set => new NotImplementedException(); }
-    [JsonIgnore]
-    public virtual UserDbM? UserDbM { get; set; }
+    public override User? User { get; set; }
     public Guid? UserId { get; set; }
     [NotMapped]
     public override List<IEmployeeAssignment> EmployeeAssignments { get => EmployeeAssignmentsDbM.ToList<IEmployeeAssignment>(); set => new NotImplementedException(); }

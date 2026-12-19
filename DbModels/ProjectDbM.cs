@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 using Models.DTO;
 using Models.Interfaces;
+using Models.Authorization;
 using Models.Models;
 using Newtonsoft.Json;
 
@@ -15,9 +16,7 @@ public class ProjectDbM : Project
     [Key]
     public override Guid ProjectId { get; set; }
     [NotMapped]
-    public override User ProjectManager { get => ProjectManagerIdDbM; set => new NotImplementedException(); }
-    [JsonIgnore]
-    public virtual UserDbM ProjectManagerIdDbM { get; set; }
+    public override User ProjectManager { get; set; }
     public Guid ProjectManagerId { get; set; }
     public string Name { get; set; }
     public string Description { get; set; }

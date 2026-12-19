@@ -156,7 +156,7 @@ namespace Models.DTO
         public ProjectCuDto(IProject model)
         {
             ProjectId = model.ProjectId;
-            ProjectManagerId = model.ProjectManager.UserId;
+            ProjectManagerId = model.ProjectManager.Id;
             Name = model.Name;
             Description = model.Description;
             StartDate = model.StartDate;
